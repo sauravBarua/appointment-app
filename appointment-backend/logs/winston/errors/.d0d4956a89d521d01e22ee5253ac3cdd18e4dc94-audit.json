@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\saura\\OneDrive\\Bureau\\projects\\appointment-app-server\\logs\\winston\\errors\\.d0d4956a89d521d01e22ee5253ac3cdd18e4dc94-audit.json",
+    "files": [
+        {
+            "date": 1756911592159,
+            "name": "C:\\Users\\saura\\OneDrive\\Bureau\\projects\\appointment-app-server\\logs\\winston\\errors\\appt.-2025-03-09-16-error.log",
+            "hash": "64aeee159ca27be922146b43032ca923edd8582b8ca5219415dbe5fb7c8ed767"
+        },
+        {
+            "date": 1756911802402,
+            "name": "C:\\Users\\saura\\OneDrive\\Bureau\\projects\\appointment-app-server\\logs\\winston\\errors\\appt.-2025-03-09-17-error.log",
+            "hash": "2e0b8a3c9c91c0838b29e9b5c0ebadee9a14f1a4597a60eb55c4e50b61320c95"
+        }
+    ],
+    "hashType": "sha256"
+}

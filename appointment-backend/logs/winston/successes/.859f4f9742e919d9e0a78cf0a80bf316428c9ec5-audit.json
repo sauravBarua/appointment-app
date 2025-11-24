@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "D:\\my-apps\\appointment-backend\\logs\\winston\\successes\\.859f4f9742e919d9e0a78cf0a80bf316428c9ec5-audit.json",
+    "files": [
+        {
+            "date": 1758112478619,
+            "name": "D:\\my-apps\\appointment-backend\\logs\\winston\\successes\\appt.-2025-17-09-14-success.log",
+            "hash": "b2bf00d946bcff284ff7ba0b4c08129ebdd64f874c92291669b380b3721653b6"
+        }
+    ],
+    "hashType": "sha256"
+}

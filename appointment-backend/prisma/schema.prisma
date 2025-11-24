@@ -1,0 +1,192 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String     @id @default(uuid())
+  email              String     @unique
+  password           String
+  needPasswordChange Boolean    @default(true)
+  status             UserStatus @default(ACTIVE)
+  role               UserRole
+  admin              Admin?
+  patient            Patient?
+  doctor             Doctor?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Admin {
+  id            String  @id @default(uuid())
+  name          String
+  address       String?
+  profileImg    String?
+  contactNumber String
+  isDeleted     Boolean @default(false)
+  userId        String  @unique
+  user          User    @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model Patient {
+  id            String  @id @default(uuid())
+  name          String
+  address       String?
+  profileImg    String?
+  contactNumber String?
+  gender        Gender?
+  isDeleted     Boolean @default(false)
+
+  // Relations
+  userId       String        @unique
+  user         User          @relation(fields: [userId], references: [id])
+  appointments Appointment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("patients")
+}
+
+model Doctor {
+  id                  String  @id @default(uuid())
+  name                String
+  address             String?
+  profileImg          String?
+  contactNumber       String
+  registrationNumber  String
+  experience          Int     @default(0)
+  gender              Gender
+  appointmentFee      Int
+  qualification       String
+  currentWorkingPlace String
+  designation         String
+  isDeleted           Boolean @default(false)
+
+  userId             String               @unique
+  user               User                 @relation(fields: [userId], references: [id])
+  doctorSpecialities DoctorSpecialities[]
+  doctorSchedules    DoctorSchedule[]
+  appointments       Appointment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("doctors")
+}
+
+model Speciality {
+  id                 String               @id @default(uuid())
+  title              String               @unique
+  icon               String?
+  doctorSpecialities DoctorSpecialities[]
+
+  @@map("specialities")
+}
+
+model DoctorSpecialities {
+  specialityId String
+  speciality   Speciality @relation(fields: [specialityId], references: [id])
+
+  doctorId String
+  doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+  @@id([specialityId, doctorId])
+  @@map("doctor_specialities")
+}
+
+model Schedule {
+  id        String   @id @default(uuid())
+  startDate DateTime
+  endDate   DateTime
+
+  doctorSchedules DoctorSchedule[]
+  appointment     Appointment?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("schedules")
+}
+
+model DoctorSchedule {
+  doctorId String
+  doctor   Doctor @relation(fields: [doctorId], references: [id])
+
+  scheduleId String
+  schedule   Schedule @relation(fields: [scheduleId], references: [id])
+
+  isBooked Boolean @default(false)
+
+  appointmentId String?      @unique
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([doctorId, scheduleId])
+  @@map("doctor_schedules")
+}
+
+model Appointment {
+  id              String          @id @default(uuid())
+  patientId       String
+  patient         Patient         @relation(fields: [patientId], references: [id])
+  doctorId        String
+  doctor          Doctor          @relation(fields: [doctorId], references: [id])
+  scheduleId      String          @unique
+  schedule        Schedule        @relation(fields: [scheduleId], references: [id])
+  doctorSchedules DoctorSchedule?
+
+  status AppointmentStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("appointments")
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  DELETED
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  PATIENT
+  DOCTOR
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
